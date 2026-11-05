@@ -2145,30 +2145,3 @@ History edit, the Privacy screen, and dark mode. JS-only — no schema, no Edge 
 
 **Still open (now tracked in HANDOFF).** No Terms of Service; App Review 1.4.1 and the App Privacy
 "Health & Fitness" label; all safety copy is English-only.
-
-## 2026-11-05 — Off-project session: research-methods coursework (no app changes)
-
-**Nothing in this repo changed.** The whole session went to the user's university coursework
-(روش تحقیق) in sibling folders under `~/Desktop/Projects/research-method-hw{1..5}`, which are
-*not* part of this repo and are not tracked by it. Logged here only so the next session doesn't
-go looking for app work that was never started: the tree was clean at the start and is clean at
-the end, and `npx tsc --noEmit` and `npm run lint` both pass at 0.
-
-**Why it's in this journal at all.** The previous handoff's open items (plan 0042's phone smoke
-test, the device-verification backlog, the ToS / App Review 1.4.1 / Health-&-Fitness-label gaps)
-are all still open and untouched. HANDOFF.md keeps them verbatim; only its date line and the
-"what changed" section moved.
-
-**The one transferable habit, if it's worth keeping.** Across five coursework deliverables the
-rule was: no citation, number or claim written from memory — every DOI resolved through Crossref,
-every dataset row-count pulled from the provider's API and then reproduced by actually running
-the notebook, every GitHub repo existence-checked. That caught four real errors (a DOI that
-resolved to an unrelated paper, an author name that differs between the camera-ready PDF and the
-publisher index, two "related papers" that turned out to be absent from the citation graph, and a
-tool whose website had been shut down). The same discipline is what `scripts/check-rls.ts` does
-for RLS claims in this project — assert nothing that hasn't been executed.
-
-**Gotcha worth recording for this machine, not for the app.** The system Python 3.13 here has no
-CA certificates installed, so `urllib`/`pandas.read_parquet` over HTTPS fails with
-`CERTIFICATE_VERIFY_FAILED` while `curl` works fine. Anything that needs to fetch over HTTPS from
-Python locally has to go through `curl` first, or run somewhere else (Colab was fine).
