@@ -37,13 +37,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useUser } from '@/lib/auth';
+import { useSignedPhotoUrls } from '@/features/capture/lib/use-signed-photo-urls';
 import { Button, Card, DateField, Input, Text } from '@/shared/ui';
 
 import { deleteMeal } from '../lib/delete-meal';
 import { isFilterActive, type DatePreset, type HistoryFilter } from '../lib/history-filter';
 import { useDebouncedValue } from '../lib/use-debounced-value';
 import { HISTORY_LIMIT, useMealHistory, type MealCard } from '../lib/use-meal-history';
-import { useSignedThumbnails } from '../lib/use-signed-thumbnails';
+
 import { PhotoLightbox } from './photo-lightbox';
 
 /** Fixed thumbnail footprint — always reserved so the row height never jumps. */
@@ -94,7 +95,7 @@ export default function HistoryScreen() {
   const filterActive = isFilterActive(filter);
 
   const { loading, refetching, meals, error, refetch } = useMealHistory(filter);
-  const { urlFor, reportError } = useSignedThumbnails(meals);
+  const { urlFor, reportError } = useSignedPhotoUrls(meals);
 
   function selectPreset(next: DatePreset) {
     setPreset(next);

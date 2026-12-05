@@ -733,5 +733,62 @@ only ever true for the Edit flow.
   (`meal-review.tsx:132-144` vs the photo in `capture-screen.tsx:302-307`). Define the saved state.
 
 ## Execution log
-<!-- Filled during execution: what actually happened, any deviation from the plan
-     and why, final verification result. -->
+
+### Wave 1 — tokens + primitives (commit `a71cd36`, tsc 0 / lint clean)
+
+**Deliberate deviation: type roles ship as aliases, not disjoint names.** The plan required
+the new role names to be disjoint so every stale call site becomes a compile error. Doing
+that literally would have forced Wave 1 to migrate ~150 call sites — exactly the failure
+review identified for the `Spacing` rename, where Wave 1 swallows the whole redesign and
+the three revertible commits stop existing. Instead the old names are **kept and repointed**
+to the new values, with the new names added alongside. The blocker's actual requirement is
+still met: no name is reused with a *different* meaning (`title` renders at `display`'s 44,
+a deliberate 48→44, not the draft's silent 48→20). Aliases are removed in Wave 3. The same
+shape is used for `Spacing` and `Colors`.
+
+**`smallBold` is not aliased to `label`.** The 0044 safety copy renders at `smallBold`
+(14/700) and the plan's floor is ≥14px/≥600, so it keeps its own 700 rather than silently
+dropping to `label`'s 600.
+
+**Card gained a hairline, as review predicted it would have to.** Measured during execution:
+`raised` on `ground` is **1.04:1** light and **1.12:1** dark — far under the plan's own
+1.3:1 floor, so the card edge would be invisible on an OLED phone. Principle 2's sanctioned
+fallback is now in the primitive rather than bolted on per screen.
+
+**Measured contrast (light / dark), all ≥4.5:1 AA:**
+
+| pair | ground | raised | sunken |
+|---|---|---|---|
+| `danger #B3261E` | 6.26 | 6.54 | 5.60 |
+| `inkSoft #5E5A54` | 6.57 | 6.85 | 5.87 |
+| `onAccent` on `accent` | — | 7.68 (light) / 6.66 (dark) | — |
+| dark `inkSoft #B5AFA6` | 6.65 | **7.72** | 5.33 |
+
+The dark disclaimer figure (7.72 on `raised`) clears the corrected 7.64 baseline, so 0044's
+constraint holds rather than regressing as the first draft's `#A09A91` would have (6.03).
+
+Also done: deleted `hint-row.tsx` and `ui/collapsible.tsx` (zero importers); stripped the
+"Expo Starter" wordmark and `docs.expo.dev` link from the web tab chrome and fixed its
+`Spacing`-as-radius category error; re-derived the React Navigation theme from the new
+roles; added `ScreenPadding` as the full-bleed escape hatch.
+
+### Wave 2 — blocked on a false premise in the plan
+
+**The image-transform prerequisite cannot be built the way the plan specifies.** Verified
+against `@supabase/storage-js` (`dist/index.d.mts`):
+
+- `createSignedUrl(path, expiresIn, { transform })` — singular, **supports** transform (:1202-1205)
+- `createSignedUrls(paths, expiresIn, { download, cacheNonce })` — batched, **no transform** (:1261-1263)
+
+So "add a transform to the minted thumbnail/filmstrip URLs" is not a few lines: batched
+minting and resizing are mutually exclusive in this API. A transformed URL also points at a
+different endpoint (`/render/image/sign/`), so the transform cannot be appended to an
+already-minted object-sign URL either.
+
+This is exactly the fork Open Question 5 anticipated, so Wave 2 pauses here for the
+decision rather than guessing. See that question for the options and their costs.
+
+**One fact that narrows the decision:** History today already downloads full originals to
+fill 56px boxes, so photo-led History rows at ~112px cost **no additional bytes**. The new
+cost is specific to the Dashboard filmstrip, which moves that existing download to
+app-open on the home tab.

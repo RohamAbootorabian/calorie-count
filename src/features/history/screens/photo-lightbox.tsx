@@ -4,7 +4,7 @@
  * and makes no storage call. A controlled, presentational `Modal` overlay (NOT a
  * route): a signed URL is an unauthenticated bearer token for a private health photo,
  * so keeping it as an in-memory prop — never serialized into navigation state — is the
- * privacy boundary (mirrors `useSignedThumbnails`).
+ * privacy boundary (mirrors `useSignedPhotoUrls`).
  *
  * v1 is a fit-to-screen still view: `contentFit="contain"`, no spinner, no inline
  * error, no negative-cache. A failed decode (rare — the lightbox only opens for a path
