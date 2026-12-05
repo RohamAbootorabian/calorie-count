@@ -8,6 +8,7 @@
  * (a missing/zero goal → `hasGoal:false`, never NaN). PRIVACY: renders numbers as
  * plain text; never logs a value.
  */
+import type { ReactNode } from 'react';
 import { StyleSheet, View, type DimensionValue } from 'react-native';
 
 import { Radius, Spacing } from '@/constants/theme';
@@ -45,39 +46,44 @@ function round(n: number): number {
 export function DailySummary({
   totals,
   goals,
+  filmstrip,
 }: {
   totals: DailyTotals;
   goals: DailyGoals | null;
+  /** Today's meal photos, rendered between the figure and the macros. */
+  filmstrip?: ReactNode;
 }) {
   const cal = progressFor(totals.calories, goals?.calories);
   return (
     <>
-      {/* Calories ----------------------------------------------------------- */}
+      {/* Calories — the one display figure on the screen. The goal and the remainder are
+          deliberately demoted to a single supporting line so the number carries alone. */}
       <Card style={styles.calCard}>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Calories today
         </Text>
         {cal.hasGoal ? (
           <>
-            <Text type="title">
-              {round(totals.calories)} / {round(goals!.calories)} kcal
-            </Text>
-            <Text type="default" themeColor={cal.over > 0 ? 'danger' : 'textSecondary'}>
-              {cal.over > 0 ? `over by ${round(cal.over)} kcal` : `${round(cal.remaining)} left`}
+            <Text type="display">{round(totals.calories)}</Text>
+            <Text type="body" themeColor={cal.over > 0 ? 'danger' : 'inkSoft'} numeric>
+              {cal.over > 0
+                ? `of ${round(goals!.calories)} kcal — over by ${round(cal.over)}`
+                : `of ${round(goals!.calories)} kcal — ${round(cal.remaining)} left`}
             </Text>
           </>
         ) : (
           <>
-            <Text type="title">{round(totals.calories)} kcal</Text>
-            <Text type="default" themeColor="textSecondary">
-              Set your goals in Settings to track progress.
+            <Text type="display">{round(totals.calories)}</Text>
+            <Text type="body" themeColor="inkSoft">
+              kcal today. Set your goals in Settings to track progress.
             </Text>
           </>
         )}
         <Bar fraction={cal.fraction} large />
+        {filmstrip}
       </Card>
 
-      {/* Macros ------------------------------------------------------------- */}
+      {/* Macros — a quiet three-row block; deliberately not competing with the figure. */}
       <Card style={styles.macroCard}>
         <MetricBar label="Protein" consumed={totals.protein} goal={goals?.protein} unit="g" />
         <MetricBar label="Carbs" consumed={totals.carbs} goal={goals?.carbs} unit="g" />
@@ -93,8 +99,8 @@ function Bar({ fraction, large }: { fraction: number; large?: boolean }) {
   const theme = useTheme();
   const width = `${Math.max(0, Math.min(fraction, 1)) * 100}%` as DimensionValue;
   return (
-    <View style={[styles.track, large && styles.trackLg, { backgroundColor: theme.backgroundElement }]}>
-      <View style={[styles.fill, { width, backgroundColor: theme.primary }]} />
+    <View style={[styles.track, large && styles.trackLg, { backgroundColor: theme.sunken }]}>
+      <View style={[styles.fill, { width, backgroundColor: theme.accent }]} />
     </View>
   );
 }
@@ -114,8 +120,8 @@ function MetricBar({
   return (
     <View style={styles.metric}>
       <View style={styles.metricTop}>
-        <Text type="smallBold">{label}</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="label">{label}</Text>
+        <Text type="caption" themeColor="inkSoft" numeric>
           {p.hasGoal
             ? `${round(consumed)} / ${round(goal as number)} ${unit}`
             : `${round(consumed)} ${unit}`}
@@ -123,7 +129,7 @@ function MetricBar({
       </View>
       <Bar fraction={p.fraction} />
       {p.over > 0 && (
-        <Text type="small" themeColor="danger">
+        <Text type="caption" themeColor="danger" numeric>
           over by {round(p.over)} {unit}
         </Text>
       )}
@@ -132,9 +138,9 @@ function MetricBar({
 }
 
 const styles = StyleSheet.create({
-  calCard: { gap: Spacing.two },
-  macroCard: { gap: Spacing.three },
-  metric: { gap: Spacing.one },
+  calCard: { gap: Spacing.sm },
+  macroCard: { gap: Spacing.lg },
+  metric: { gap: Spacing.xs },
   metricTop: {
     flexDirection: 'row',
     alignItems: 'center',
