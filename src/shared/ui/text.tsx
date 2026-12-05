@@ -5,4 +5,4 @@
  * the public name features import. Do not duplicate the implementation here.
  */
 export { ThemedText as Text } from '@/components/themed-text';
-export type { ThemedTextProps } from '@/components/themed-text';
+export type { ThemedTextProps, TextRole } from '@/components/themed-text';

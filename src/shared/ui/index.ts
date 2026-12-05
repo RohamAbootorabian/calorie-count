@@ -15,11 +15,11 @@ export type { DateFieldProps } from './date-field';
 export { Input } from './input';
 export type { InputProps } from './input';
 
-export { Screen } from './screen';
+export { Screen, ScreenPadding } from './screen';
 export type { ScreenProps } from './screen';
 
 export { TimeField } from './time-field';
 export type { TimeFieldProps } from './time-field';
 
 export { Text } from './text';
-export type { ThemedTextProps } from './text';
+export type { ThemedTextProps, TextRole } from './text';

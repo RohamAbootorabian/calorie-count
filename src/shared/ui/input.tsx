@@ -32,7 +32,7 @@ export function Input({ label, error, hint, ref, style, secureTextEntry, ...rest
   return (
     <View style={styles.container}>
       {label ? (
-        <Text type="smallBold" themeColor="textSecondary" style={styles.label}>
+        <Text type="label" themeColor="inkSoft" style={styles.label}>
           {label}
         </Text>
       ) : null}
@@ -40,16 +40,16 @@ export function Input({ label, error, hint, ref, style, secureTextEntry, ...rest
       <TextInput
         ref={ref}
         secureTextEntry={secureTextEntry}
-        placeholderTextColor={theme.textSecondary}
+        placeholderTextColor={theme.inkSoft}
         accessibilityLabel={label}
         {...secureDefaults}
         {...rest}
         style={[
           styles.input,
           {
-            color: theme.text,
-            borderColor: hasError ? theme.danger : theme.border,
-            backgroundColor: theme.background,
+            color: theme.ink,
+            borderColor: hasError ? theme.danger : theme.line,
+            backgroundColor: theme.ground,
           },
           style,
         ]}
@@ -57,8 +57,8 @@ export function Input({ label, error, hint, ref, style, secureTextEntry, ...rest
 
       {/* One reserved line so toggling error/hint never reflows siblings. */}
       <Text
-        type="small"
-        themeColor={hasError ? undefined : 'textSecondary'}
+        type="caption"
+        themeColor={hasError ? undefined : 'inkSoft'}
         numberOfLines={1}
         style={[styles.helper, hasError && { color: theme.danger }]}>
         {error ?? hint ?? ' '}
@@ -72,18 +72,18 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   label: {
-    marginBottom: Spacing.one,
+    marginBottom: Spacing.xs,
   },
   input: {
     minHeight: 48,
     borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    borderRadius: Radius.control,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
     fontSize: 16,
   },
   helper: {
     minHeight: 20,
-    marginTop: Spacing.one,
+    marginTop: Spacing.xs,
   },
 });

@@ -47,7 +47,7 @@ export function Button({
   // tuned for WHITE text in both themes (a distinct save-green and a strong red).
   const bg =
     variant === 'primary'
-      ? theme.primary
+      ? theme.accent
       : variant === 'success'
         ? theme.success
         : variant === 'danger'
@@ -59,22 +59,22 @@ export function Button({
     variant === 'ghost'
       ? 'transparent'
       : variant === 'primary'
-        ? theme.primary
+        ? theme.accent
         : variant === 'success'
           ? theme.success
           : variant === 'danger'
             ? theme.dangerStrong
-            : theme.border;
+            : theme.line;
   const fg =
     variant === 'primary'
-      ? theme.primaryText
+      ? theme.onAccent
       : variant === 'success' || variant === 'danger'
         ? '#FFFFFF'
-        : theme.text;
+        : theme.ink;
   // Disabled appearance: mute the foreground/border instead of a blanket opacity
   // (which barely reads on transparent ghost/secondary fills).
-  const mutedFg = disabled ? theme.textSecondary : fg;
-  const mutedBorder = disabled && variant !== 'ghost' ? theme.border : borderColor;
+  const mutedFg = disabled ? theme.inkSoft : fg;
+  const mutedBorder = disabled && variant !== 'ghost' ? theme.line : borderColor;
 
   function handlePress(event: GestureResponderEvent) {
     if (!interactive || !onPress) return;
@@ -113,7 +113,7 @@ export function Button({
           // `textAlign` matters once the label WRAPS: the row is already centered,
           // but without it the wrapped lines hug the left edge of the text block
           // (e.g. the long activity-level options in onboarding/settings).
-          <Text type="smallBold" style={{ color: mutedFg, textAlign: 'center' }}>
+          <Text type="label" style={{ color: mutedFg, textAlign: 'center' }}>
             {children}
           </Text>
         )}
@@ -125,9 +125,9 @@ export function Button({
 const styles = StyleSheet.create({
   base: {
     minHeight: 48,
-    borderRadius: Radius.md,
+    borderRadius: Radius.control,
     borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Spacing.xl,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   hovered: {
     opacity: 0.9,

@@ -28,11 +28,11 @@ function buildNavTheme(scheme: 'light' | 'dark') {
     ...base,
     colors: {
       ...base.colors,
-      primary: c.primary,
-      background: c.background,
-      card: c.backgroundElement,
-      text: c.text,
-      border: c.border,
+      primary: c.accent,
+      background: c.ground,
+      card: c.raised,
+      text: c.ink,
+      border: c.line,
     },
   };
 }
