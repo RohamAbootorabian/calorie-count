@@ -1,6 +1,6 @@
 # Plan: Visual redesign — from Expo starter to a designed app
 
-- **Status**: ~~Draft~~ → ~~In Review~~ → ~~Approved~~ (10 blockers resolved in body) → **In Progress**
+- **Status**: ~~Draft~~ → ~~In Review~~ → ~~Approved~~ (10 blockers resolved in body) → ~~In Progress~~ → **Done** (2026-12-05, code-complete; device pass still pending — see Execution log)
 - **Created**: 2026-12-05
 - **Plan #**: 0045
 
@@ -792,3 +792,75 @@ decision rather than guessing. See that question for the options and their costs
 fill 56px boxes, so photo-led History rows at ~112px cost **no additional bytes**. The new
 cost is specific to the Dashboard filmstrip, which moves that existing download to
 app-open on the home tab.
+
+**Resolved (user chose resize-on-upload).** `pick-photo.ts` now caps the longest edge at
+1600px via `expo-image-manipulator` before upload. Batched minting is kept, the bytes are
+fixed once for every surface at no per-view cost, and the stated trade-off is that only
+photos uploaded from now on benefit. `expo-image-manipulator` is a native module, so the
+iOS app needs `pod install` + a rebuild.
+
+### Wave 2 — photo-led screens (commits `7216db2`, `af0d8ae`, `3827fd5`)
+
+**Prerequisite 2, the signed-URL re-mint**, landed as specified: first error drops the URL
+and re-mints, only a second failure against a fresh URL negative-caches. The hook moved to
+`features/capture/lib/use-signed-photo-urls.tsx` and was generalised off history's
+`MealCard` to `readonly { image_path: string | null }[]`.
+
+**The filmstrip's data cost is now stated honestly in the plan body.** A new narrow
+`useTodayPhotos` query carries `id, image_path`; `useOwnedMealRows`'s shared allowlist was
+NOT widened, because it also feeds the weekly and monthly fetches. Both hooks are hosted in
+`DashboardScreen`, since `DailySection` unmounts on every section toggle.
+
+**The review photo is capped at 30% of window height** rather than full-bleed (blocker B8).
+
+**History rows were restructured, not resized:** Edit/Delete moved to their own row beneath
+the content, because a photo + name + action band in one horizontal row leaves ~4 characters
+for the dish name at 375pt, and at AX5 the actions alone exceed the row.
+
+### Wave 3 — every screen migrated, old names retired (commit `903071b`)
+
+26 files migrated; the deprecated `Spacing`/`Radius`/colour names deleted from `theme.ts`;
+an eslint `no-restricted-properties` guard added and **verified to actually fire**.
+
+**Safety copy got its own role, `labelStrong` (14/700).** A mechanical `smallBold → label`
+sweep would have dropped the allergen warning and the 0044 disclaimer to 14/600 — still
+above the plan's floor, but spending the entire margin silently. The reason is recorded in
+the code so a future sweep can't undo it by accident.
+
+**Deleting the old names (rather than keeping aliases) paid for itself immediately.**
+`app-tabs.tsx` and `app-tabs.web.tsx` reach colours through `Colors[scheme].x` and string
+literals, not `theme.x`, so the migration regex missed them — and `tsc` caught it. With
+aliases still in place they would have compiled clean and silently kept the starter palette
+in the tab bar.
+
+### Final verification
+
+**Contrast table — computed, not eyeballed.** Every text/surface pair, both themes:
+
+| text | ground L | raised L | sunken L | ground D | raised D | sunken D |
+|---|---|---|---|---|---|---|
+| `ink` | 16.84 | 17.57 | 15.04 | 16.18 | 14.65 | 12.96 |
+| `inkSoft` *(0044 copy)* | 6.57 | 6.85 | 5.86 | 8.53 | 7.72 | 6.83 |
+| `danger` *(allergen)* | 6.27 | 6.54 | 5.60 | 7.64 | 6.92 | 6.12 |
+| `accent` | 7.36 | 7.68 | 6.58 | 6.57 | 5.95 | 5.26 |
+
+Solid fills: `onAccent` on `accent` 7.68 / 6.57; white on `dangerStrong` 6.54 / 5.62; white
+on `success` 7.68 / 5.42. **No pair below 4.5:1.**
+
+**The table caught a failure nothing else would have.** Dark `success` was drafted as
+`#5C8F5E`, which measures **3.79:1** against the white text of the Save button — a clear AA
+failure that looks completely fine to the eye, on a button that only appears in Settings.
+Corrected to `#42754A` (5.42:1). This is the second shipped-or-nearly-shipped contrast bug
+this plan found by measuring; the first was the allergen red at 4.02:1.
+
+Adjacent-surface separation confirms the hairline was necessary, not decorative:
+`raised` on `ground` is **1.04** light / **1.10** dark, far below the plan's 1.3 floor,
+while `line` measures 1.40–1.53 and `mediaEdge` 1.47–1.75.
+
+**Web:** bundles clean (8.3 MB, HTTP 200) after all three waves.
+
+**STILL PENDING — device verification.** Everything above is static analysis and
+measurement. Not yet done, and not claimed: the on-device pass over all 11 screens, dark
+mode on a real OLED panel, Dynamic Type at AX5, an iPhone SE-class width, VoiceOver
+ordering on the Dashboard/History/review, the allergen-above-the-fold check, and a
+real camera capture through the new resize path.

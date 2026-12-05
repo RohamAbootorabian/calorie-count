@@ -2145,3 +2145,62 @@ History edit, the Privacy screen, and dark mode. JS-only — no schema, no Edge 
 
 **Still open (now tracked in HANDOFF).** No Terms of Service; App Review 1.4.1 and the App Privacy
 "Health & Fitness" label; all safety copy is English-only.
+
+---
+
+## 2026-12-05 — Plan 0045: the app gets designed
+
+**What.** A full visual redesign in three committed waves: a token system (colour, type,
+space, radius) replacing the `create-expo-app` starter; the meal photograph promoted from a
+56px thumbnail to the primary surface; and every one of the 11 screens migrated, with the
+old token names deleted and an eslint guard added.
+
+**Why it was needed.** The app had never been designed, only assembled. `theme.ts` still
+carried the template's own header comment; `primary` was Material Green 800 unmodified;
+text was pure black on pure white; every block of content was the same 16px card with the
+same grey fill; and the one thing that makes this app different from MyFitnessPal — the
+user's own photo of their food — rendered at icon scale beside text.
+
+**The design argument, in one line.** The chrome goes quiet because the content is loud.
+Food photographs are saturated, warm and wildly varied, so any strong brand colour competes
+with them and loses. That is also why the hero moment is the Dashboard's filmstrip of the
+day's own meals: your day, seen as food.
+
+**What review changed, and this is the part worth keeping.** Four reviewers returned 10
+blockers, and three of the plan's load-bearing claims were simply false against the code:
+
+- *"No new network call."* The Dashboard fetches neither `image_path` nor `id`, and the
+  signed-URL map is per-hook-instance state, so it could never have reused History's. I had
+  conflated `cacheKey` (which keeps image **bytes** across URL rotation) with sharing the
+  **URL map**, which does not exist.
+- *"The allergen red keeps its present strength."* Arithmetically backwards — a warmer,
+  darker ground lowers the ratio. Measuring it turned up something worse: the red **already
+  failed AA at 4.02:1** in the capture flow, because `MealEditorForm` renders inside the
+  preview `Card`, not on the white `Screen` the 0044 figures assumed. The plan now fixes a
+  shipped accessibility failure rather than preserving it.
+- *The 0044 contrast baseline.* The recorded 5.94/10.1 was only ever the Edit-flow
+  measurement; the same component renders on two different backgrounds depending on host.
+
+**Measuring beat looking, twice.** The second catch came from the final contrast table:
+dark-mode `success` measured **3.79:1** against the white text of the Save button. It looks
+completely fine. Corrected to 5.42:1.
+
+**Two deliberate deviations, both recorded in the plan.** Type roles shipped as *aliases*
+rather than disjoint names, because a literal reading would have forced all ~150 call sites
+into Wave 1 and destroyed the per-wave revertibility that is the point of having waves. And
+the image transform could not be built as specified at all: `createSignedUrls` (batched)
+has no `transform` option — it exists only on the singular call — so batched minting and
+resizing are mutually exclusive. Resize moved to upload time instead (user's call).
+
+**Deleting the old token names rather than keeping aliases paid for itself inside an hour.**
+Two tab-bar files reach colours through `Colors[scheme].x` and string literals, so the
+migration regex missed them. `tsc` caught it. With aliases in place they would have compiled
+clean and silently kept the starter palette in the tab bar.
+
+**Verified.** tsc 0; expo lint clean; zero deprecated token usages in `src/`; web bundles;
+full contrast table computed with no pair below 4.5:1; the eslint guard tested to confirm it
+actually fires.
+
+**Pending.** The entire device pass — all 11 screens, dark mode on a real panel, AX5,
+iPhone SE width, VoiceOver ordering, allergen-above-the-fold, and a camera capture through
+the new resize path. `expo-image-manipulator` is native, so that needs a rebuild.

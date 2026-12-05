@@ -68,7 +68,13 @@ export const Colors = {
     danger: '#F2897B',
     /** Solid red FILL (white text on top) — stays strong in dark. */
     dangerStrong: '#C62828',
-    success: '#5C8F5E',
+    /**
+     * White text sits on this as a solid Save button, so it is tuned for THAT, not for
+     * use as a text colour. Measured: #FFFFFF on this = 5.42:1. An earlier draft used
+     * #5C8F5E, which measured 3.79:1 and failed AA -- caught only by computing the table
+     * rather than eyeballing it, because a mid-green button looks perfectly fine.
+     */
+    success: '#42754A',
   },
 } as const;
 

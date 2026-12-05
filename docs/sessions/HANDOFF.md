@@ -3,10 +3,27 @@
 
 # Handoff → Next Session
 
-_Last updated: 2026-09-29 (plan 0044, allergen safety copy)_
+_Last updated: 2026-12-05 (plan 0045, visual redesign)_
 
 ## Where we are
-**Plans 0001–0044 are all executed and pushed** (0017 abandoned). Latest app feature = **plan
+**Plans 0001–0045 are all executed** (0017 abandoned). **Plan 0045, the visual redesign, is
+code-complete in four commits but its DEVICE PASS HAS NOT BEEN DONE** — that is the single
+biggest open item. The app no longer looks like the Expo starter: new colour/type/space
+tokens, the meal photo promoted to the primary surface, a filmstrip of the day's meals on
+Home, restructured History rows, and the old token names deleted behind an eslint guard.
+Two real WCAG AA failures were found by measuring and fixed (the allergen red was shipping
+at 4.02:1; dark-mode Save measured 3.79:1).
+
+**`expo-image-manipulator` was added** (upload-time photo resize), so iOS needs
+`pod install` + a rebuild before the current `main` runs on device.
+
+**iOS build note:** `ios/` is gitignored and carries a hand-written `SceneDelegate` +
+`UIApplicationSceneManifest` patch (Xcode 27 / iOS 27 SDK refuses to launch apps without
+the UIScene life cycle, and Expo SDK 56 has no support for it — SDK 58 does). It survives
+`pod install` but NOT `expo prebuild --clean`. The Podfile also carries a post_install that
+raises every pod's deployment target, because Xcode 27 errors on anything below iOS 15.
+
+**Previously:** Latest app feature = **plan
 0040, smart meal reminders**. The last three: **0043** killed the allergen false positives (the
 prompt's own `"May contain peanuts"` example was priming the model), **0042** closed RLS hole B1 —
 `scripts/check-rls.ts` is now **68/68 PASS**, `--self-test` 49/49 — and **0044** added the
@@ -33,7 +50,16 @@ prompt's own `"May contain peanuts"` example was priming the model), **0042** cl
   0029–0038; all fixed. Also fixed 0031's migration filename and the project path in CLAUDE.md.
 
 ## Next steps (pick up here)
-1. **Plan 0042's phone smoke test is the one outstanding item** — save a photo meal, edit it from
+1. **Plan 0045's device pass — the whole thing.** All 11 screens in both themes; the
+   filmstrip's states (empty day, tap a photo, tap "+", a meal with no photo, 7+ meals);
+   History rows with Edit/Delete on their own line; **the allergen warning and the 0044
+   caption visible without scrolling on the smallest viewport**; Dynamic Type at AX5;
+   iPhone SE-class width; VoiceOver ordering on Dashboard/History/review; and a real camera
+   capture through the new resize path. Body text is now weight 400 (was 500) across ~94
+   call sites — worth a judgement call on whether it reads too light.
+   Plan 0045's open question 1 (the accent green `#3D5A40`) is also still unanswered; it is
+   one token, so it is cheap to change now and expensive later.
+2. **Plan 0042's phone smoke test is still outstanding** — save a photo meal, edit it from
    History, save Profile and Goals, and sign up a brand-new account. The constraint is live on prod,
    so a regression here would show as a save failing, not as bad data.
 2. **Real-iPhone verification pass.** Many plans are "user device-verify pending" (0018–0036, see
