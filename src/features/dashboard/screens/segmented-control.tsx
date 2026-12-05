@@ -35,17 +35,17 @@ export function SegmentedControl<T extends string>({
             style={[
               styles.segment,
               {
-                backgroundColor: selected ? theme.primary : theme.background,
-                borderColor: selected ? theme.primary : theme.border,
+                backgroundColor: selected ? theme.accent : theme.ground,
+                borderColor: selected ? theme.accent : theme.line,
               },
             ]}
           >
             <Text
-              type="smallBold"
+              type="label"
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.7}
-              style={[styles.label, { color: selected ? theme.primaryText : theme.text }]}
+              style={[styles.label, { color: selected ? theme.onAccent : theme.ink }]}
             >
               {option.label}
             </Text>
@@ -57,13 +57,13 @@ export function SegmentedControl<T extends string>({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: Spacing.two },
+  row: { flexDirection: 'row', gap: Spacing.sm },
   segment: {
     flex: 1,
     minHeight: 40,
     borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.one,
+    borderRadius: Radius.control,
+    paddingHorizontal: Spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
   },

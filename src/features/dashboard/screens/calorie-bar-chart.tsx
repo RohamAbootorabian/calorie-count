@@ -74,7 +74,7 @@ function Bar({
   return (
     <View style={styles.col}>
       <Text
-        type="smallBold"
+        type="label"
         style={styles.valueLabel}
         numberOfLines={1}
         adjustsFontSizeToFit
@@ -82,13 +82,13 @@ function Bar({
       >
         {bar.hasData ? round(bar.value) : ''}
       </Text>
-      <View style={[styles.track, { backgroundColor: theme.backgroundElement }]}>
+      <View style={[styles.track, { backgroundColor: theme.raised }]}>
         <View
           style={[
             styles.fill,
             {
               height: height as DimensionValue,
-              backgroundColor: theme.primary,
+              backgroundColor: theme.accent,
               opacity: bar.isCurrent ? 1 : 0.45,
             },
           ]}
@@ -97,12 +97,12 @@ function Bar({
           <View
             style={[
               styles.goalLine,
-              { bottom: goalBottom as DimensionValue, backgroundColor: theme.textSecondary },
+              { bottom: goalBottom as DimensionValue, backgroundColor: theme.inkSoft },
             ]}
           />
         )}
       </View>
-      <Text type="small" themeColor="textSecondary" style={styles.categoryLabel}>
+      <Text type="caption" themeColor="inkSoft" style={styles.categoryLabel}>
         {bar.label}
       </Text>
     </View>
@@ -113,19 +113,19 @@ const styles = StyleSheet.create({
   chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: Spacing.two,
+    gap: Spacing.sm,
     height: CHART_HEIGHT,
   },
-  col: { flex: 1, alignItems: 'center', gap: Spacing.two, height: '100%' },
-  valueLabel: { minHeight: 16, marginBottom: Spacing.one, textAlign: 'center' },
-  categoryLabel: { marginTop: Spacing.two },
+  col: { flex: 1, alignItems: 'center', gap: Spacing.sm, height: '100%' },
+  valueLabel: { minHeight: 16, marginBottom: Spacing.xs, textAlign: 'center' },
+  categoryLabel: { marginTop: Spacing.sm },
   track: {
     flex: 1,
     width: '100%',
-    borderRadius: Radius.sm,
+    borderRadius: Radius.control,
     overflow: 'hidden',
     justifyContent: 'flex-end',
   },
-  fill: { width: '100%', borderRadius: Radius.sm },
+  fill: { width: '100%', borderRadius: Radius.control },
   goalLine: { position: 'absolute', left: 0, right: 0, height: 1.5 },
 });

@@ -66,8 +66,8 @@ export default function EditMealScreen() {
     return (
       <Screen contentContainerStyle={styles.centered}>
         <View style={styles.centerContent}>
-          <Text type="subtitle">Can&apos;t edit this meal</Text>
-          <Text type="small" themeColor="textSecondary" style={styles.centerText}>
+          <Text type="headline">Can&apos;t edit this meal</Text>
+          <Text type="caption" themeColor="inkSoft" style={styles.centerText}>
             It may have been deleted, or we couldn&apos;t load it. Try again, or go back.
           </Text>
           <Button onPress={refetch} fullWidth>
@@ -148,8 +148,8 @@ function MealEditor({ id, detail }: { id: string; detail: NonNullable<ReturnType
     return (
       <Screen contentContainerStyle={styles.centered}>
         <View style={styles.centerContent}>
-          <Text type="subtitle">This meal no longer exists</Text>
-          <Text type="small" themeColor="textSecondary" style={styles.centerText}>
+          <Text type="headline">This meal no longer exists</Text>
+          <Text type="caption" themeColor="inkSoft" style={styles.centerText}>
             It may have been deleted on another device. Your changes weren&apos;t saved.
           </Text>
           <Button onPress={() => router.back()} fullWidth>
@@ -176,7 +176,7 @@ function MealEditor({ id, detail }: { id: string; detail: NonNullable<ReturnType
         />
 
         {saveError ? (
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             {saveError}
           </Text>
         ) : null}
@@ -191,14 +191,14 @@ function MealEditor({ id, detail }: { id: string; detail: NonNullable<ReturnType
 
 const styles = StyleSheet.create({
   container: {
-    gap: Spacing.three,
-    paddingBottom: Spacing.four,
+    gap: Spacing.lg,
+    paddingBottom: Spacing.xl,
   },
   centered: {
     justifyContent: 'center',
   },
   centerContent: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   centerText: {
     textAlign: 'center',

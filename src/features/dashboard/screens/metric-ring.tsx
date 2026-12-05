@@ -56,7 +56,7 @@ export function PlanRingsCard({
 }) {
   return (
     <Card style={styles.card}>
-      <Text type="small" themeColor="textSecondary">
+      <Text type="caption" themeColor="inkSoft">
         {title}
       </Text>
       {loading ? (
@@ -64,15 +64,15 @@ export function PlanRingsCard({
           <ActivityIndicator />
         </View>
       ) : error ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Couldn&apos;t load this section — pull back to refresh.
         </Text>
       ) : goalsMissing ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Set your goals in Settings to see your progress.
         </Text>
       ) : emptyNote ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           {emptyNote}
         </Text>
       ) : metrics ? (
@@ -100,21 +100,21 @@ function MetricRing({
   const theme = useTheme();
   // Over-target (real % > 100) → danger color; the ring still fills to a visual cap.
   const over = metric.percent != null && metric.percent > 1;
-  const color = over ? theme.danger : theme.primary;
+  const color = over ? theme.danger : theme.accent;
   return (
     <View style={styles.ring}>
-      <ProgressRing fraction={metric.percent ?? 0} color={color} trackColor={theme.backgroundElement}>
-        <Text type="smallBold" numberOfLines={1} adjustsFontSizeToFit style={styles.ringCenter}>
+      <ProgressRing fraction={metric.percent ?? 0} color={color} trackColor={theme.raised}>
+        <Text type="label" numberOfLines={1} adjustsFontSizeToFit style={styles.ringCenter}>
           {formatPercent(metric.percent)}
         </Text>
       </ProgressRing>
-      <Text type="smallBold" style={styles.ringLabel}>
+      <Text type="label" style={styles.ringLabel}>
         {label}
       </Text>
       {metric.percent != null ? (
         <Text
-          type="small"
-          themeColor="textSecondary"
+          type="caption"
+          themeColor="inkSoft"
           numberOfLines={1}
           adjustsFontSizeToFit
           minimumFontScale={0.5}
@@ -175,17 +175,17 @@ function ProgressRing({
 }
 
 const styles = StyleSheet.create({
-  card: { gap: Spacing.two },
+  card: { gap: Spacing.sm },
   rings: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-around',
-    gap: Spacing.three,
-    marginTop: Spacing.two,
+    gap: Spacing.lg,
+    marginTop: Spacing.sm,
   },
-  ringsLoading: { alignItems: 'center', paddingVertical: Spacing.three },
-  ring: { alignItems: 'center', gap: Spacing.one, width: RING_SIZE },
-  ringLabel: { marginTop: Spacing.one },
+  ringsLoading: { alignItems: 'center', paddingVertical: Spacing.lg },
+  ring: { alignItems: 'center', gap: Spacing.xs, width: RING_SIZE },
+  ringLabel: { marginTop: Spacing.xs },
   ringCenter: { width: RING_SIZE - RING_THICKNESS * 2 - 6, textAlign: 'center' },
   // Consumed/target subtext: smaller base + auto-shrink so a long value (weekly
   // "1715/17148 kcal" or a 6-digit monthly total) fits the ring width (0021/0025).

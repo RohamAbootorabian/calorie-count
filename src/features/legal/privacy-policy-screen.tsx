@@ -24,14 +24,14 @@ export function PrivacyPolicyScreen() {
   return (
     <Screen scroll>
       <View style={styles.container}>
-        <Text type="title">Privacy Policy</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="display">Privacy Policy</Text>
+        <Text type="caption" themeColor="inkSoft">
           Last updated: {EFFECTIVE_DATE}
         </Text>
 
         {PRIVACY_SECTIONS.map((section, index) => (
           <View key={section.heading} style={styles.section}>
-            <Text type="subtitle">{section.heading}</Text>
+            <Text type="headline">{section.heading}</Text>
             {section.body.map((paragraph, i) => (
               <Text key={i}>{paragraph}</Text>
             ))}
@@ -39,12 +39,12 @@ export function PrivacyPolicyScreen() {
             {/* Outbound references attached to the section that mentions them. */}
             {index === 1 ? (
               <ExternalLink href={OPENAI_PRIVACY_URL}>
-                <Text type="linkPrimary">OpenAI&apos;s privacy policy →</Text>
+                <Text type="link">OpenAI&apos;s privacy policy →</Text>
               </ExternalLink>
             ) : null}
             {index === 2 ? (
               <ExternalLink href={SUPABASE_PRIVACY_URL}>
-                <Text type="linkPrimary">Supabase&apos;s privacy policy →</Text>
+                <Text type="link">Supabase&apos;s privacy policy →</Text>
               </ExternalLink>
             ) : null}
           </View>
@@ -56,11 +56,11 @@ export function PrivacyPolicyScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    gap: Spacing.two,
-    paddingBottom: Spacing.four,
+    gap: Spacing.sm,
+    paddingBottom: Spacing.xl,
   },
   section: {
-    gap: Spacing.two,
-    marginTop: Spacing.three,
+    gap: Spacing.sm,
+    marginTop: Spacing.lg,
   },
 });

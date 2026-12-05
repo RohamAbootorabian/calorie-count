@@ -47,11 +47,11 @@ export function HealthQuestion({
 }: HealthQuestionProps) {
   return (
     <View style={styles.group}>
-      <Text type="smallBold" themeColor="textSecondary">
+      <Text type="label" themeColor="inkSoft">
         {label}
       </Text>
       {description ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           {description}
         </Text>
       ) : null}
@@ -80,7 +80,7 @@ export function HealthQuestion({
 }
 
 const styles = StyleSheet.create({
-  group: { gap: Spacing.two },
+  group: { gap: Spacing.sm },
   healthNote: {
     minHeight: 88,
     textAlignVertical: 'top',

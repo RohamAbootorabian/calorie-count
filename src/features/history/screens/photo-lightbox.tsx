@@ -67,13 +67,13 @@ export function PhotoLightbox({ url, cacheKey, onClose }: PhotoLightboxProps) {
 
       {/* Close ✕ — pinned top-right inside the safe-area inset, over the scrim. */}
       <Pressable
-        style={[styles.close, { top: insets.top + Spacing.two }]}
+        style={[styles.close, { top: insets.top + Spacing.sm }]}
         onPress={onClose}
         accessibilityRole="button"
         accessibilityLabel="Close"
-        hitSlop={Spacing.two}
+        hitSlop={Spacing.sm}
       >
-        <Text type="subtitle" style={styles.closeIcon}>
+        <Text type="headline" style={styles.closeIcon}>
           ✕
         </Text>
       </Pressable>
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   },
   close: {
     position: 'absolute',
-    right: Spacing.four,
+    right: Spacing.xl,
     width: 44,
     height: 44,
     borderRadius: 22,

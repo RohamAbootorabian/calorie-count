@@ -132,8 +132,8 @@ export function MealReview({
   if (saved) {
     return (
       <View style={styles.container}>
-        <Text type="subtitle">Saved ✓</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="headline">Saved ✓</Text>
+        <Text type="caption" themeColor="inkSoft">
           This meal is logged.
         </Text>
         <Button onPress={onLogAnother} fullWidth>
@@ -145,7 +145,7 @@ export function MealReview({
 
   return (
     <View style={styles.container}>
-      <Text type="subtitle">Review &amp; save</Text>
+      <Text type="headline">Review &amp; save</Text>
 
       <MealEditorForm
         form={form}
@@ -160,7 +160,7 @@ export function MealReview({
       />
 
       {saveError ? (
-        <Text type="small" themeColor="danger">
+        <Text type="caption" themeColor="danger">
           {saveError}
         </Text>
       ) : null}
@@ -174,6 +174,6 @@ export function MealReview({
 
 const styles = StyleSheet.create({
   container: {
-    gap: Spacing.three,
+    gap: Spacing.lg,
   },
 });

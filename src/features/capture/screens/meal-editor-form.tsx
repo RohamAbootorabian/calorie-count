@@ -60,7 +60,7 @@ export function MealEditorForm({
 
   return (
     <View style={styles.body}>
-      <Text type="small" themeColor="textSecondary">
+      <Text type="caption" themeColor="inkSoft">
         Confidence: {form.confidence}
         {form.quality ? ` · Quality ${Math.round(form.quality.score)}/100` : ''}
       </Text>
@@ -81,13 +81,17 @@ export function MealEditorForm({
             accessibilityRole="alert"
             accessibilityLabel={`Allergen warning: ${form.allergenWarnings.join('. ')}`}>
             {form.allergenWarnings.map((w, i) => (
-              <Text key={i} type="smallBold" themeColor="danger">
+              <Text key={i} type="labelStrong" themeColor="danger">
                 ⚠️ {w}
               </Text>
             ))}
           </View>
         ) : null}
-        <Text type="smallBold" themeColor="textSecondary">
+        {/* `labelStrong` (14/700), NOT `label` (14/600): plan 0044's floor for safety
+            copy is >=14px/>=600, and a mechanical smallBold->label sweep would have spent
+            that whole margin silently. The caption stays a SIBLING of the alert node so a
+            screen reader announces the warnings first. */}
+        <Text type="labelStrong" themeColor="inkSoft">
           {ANALYSIS_DISCLAIMER}
         </Text>
       </View>
@@ -133,7 +137,7 @@ export function MealEditorForm({
       ))}
 
       {form.items.length === 0 ? (
-        <Text type="small" themeColor="danger">
+        <Text type="caption" themeColor="danger">
           Add at least one item to save (remove undid the last one).
         </Text>
       ) : null}
@@ -147,14 +151,14 @@ export function MealEditorForm({
         Add item
       </Button>
       {form.items.length >= MAX_ITEMS ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Up to {MAX_ITEMS} items per meal.
         </Text>
       ) : null}
 
       {/* Live totals -------------------------------------------------------- */}
       <Card>
-        <Text type="smallBold" themeColor="textSecondary">
+        <Text type="label" themeColor="inkSoft">
           Meal totals
         </Text>
         <View style={styles.totalsRows}>
@@ -167,14 +171,14 @@ export function MealEditorForm({
           <TotalRow label="Sodium" value={`${Math.round(totals.sodium)} mg`} />
         </View>
         {!withinCaps ? (
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             These totals are too large to save — remove or reduce items.
           </Text>
         ) : null}
       </Card>
 
       {form.assumptions && form.assumptions.length > 0 ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Assumed: {form.assumptions.join(' · ')}
         </Text>
       ) : null}
@@ -200,7 +204,7 @@ function ItemRow({
   return (
     <Card style={styles.itemCard}>
       <View style={styles.itemHeader}>
-        <Text type="smallBold" themeColor="textSecondary">
+        <Text type="label" themeColor="inkSoft">
           Item {index + 1}
         </Text>
         <Button variant="secondary" onPress={onRemove} disabled={!canRemove}>
@@ -265,25 +269,25 @@ function ItemRow({
 function TotalRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.totalRow}>
-      <Text type="default">{label}</Text>
-      <Text type="default">{value}</Text>
+      <Text type="body">{label}</Text>
+      <Text type="body">{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   body: {
-    gap: Spacing.three,
+    gap: Spacing.lg,
   },
   noteInput: {
     minHeight: 88,
     textAlignVertical: 'top',
   },
   allergenBlock: {
-    gap: Spacing.one,
+    gap: Spacing.xs,
   },
   itemCard: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   itemHeader: {
     flexDirection: 'row',
@@ -293,15 +297,15 @@ const styles = StyleSheet.create({
   nutrientGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   nutrientCell: {
     flexGrow: 1,
     flexBasis: '45%',
   },
   totalsRows: {
-    gap: Spacing.one,
-    marginTop: Spacing.one,
+    gap: Spacing.xs,
+    marginTop: Spacing.xs,
   },
   totalRow: {
     flexDirection: 'row',

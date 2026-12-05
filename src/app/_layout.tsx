@@ -122,8 +122,8 @@ function OnboardingCheckError({ onRetry }: { onRetry: () => void }) {
   return (
     <Screen contentContainerStyle={styles.errorCenter}>
       <View style={styles.errorContent}>
-        <Text type="subtitle">Something went wrong</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="headline">Something went wrong</Text>
+        <Text type="caption" themeColor="inkSoft">
           We couldn&apos;t load your account. Check your connection and try again.
         </Text>
         <Button onPress={onRetry} fullWidth>
@@ -139,6 +139,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   errorContent: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
 });

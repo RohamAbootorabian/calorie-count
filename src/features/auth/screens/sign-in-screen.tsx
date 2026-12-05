@@ -69,8 +69,8 @@ export function SignInScreen() {
   return (
     <Screen scroll contentContainerStyle={styles.center}>
       <View style={styles.content}>
-        <Text type="title">Calorie Counter</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="display">Calorie Counter</Text>
+        <Text type="caption" themeColor="inkSoft">
           Sign in to continue
         </Text>
 
@@ -96,7 +96,7 @@ export function SignInScreen() {
           />
 
           {formError ? (
-            <Text type="small" themeColor="textSecondary">
+            <Text type="caption" themeColor="inkSoft">
               {formError}
             </Text>
           ) : null}
@@ -112,10 +112,10 @@ export function SignInScreen() {
           </Button>
 
           <View style={styles.links}>
-            <Text type="linkPrimary" onPress={() => router.push('/forgot-password')}>
+            <Text type="link" onPress={() => router.push('/forgot-password')}>
               Forgot password?
             </Text>
-            <Text type="linkPrimary" onPress={() => router.push('/sign-up')}>
+            <Text type="link" onPress={() => router.push('/sign-up')}>
               Create account
             </Text>
           </View>
@@ -130,14 +130,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   form: {
-    marginTop: Spacing.four,
-    gap: Spacing.two,
+    marginTop: Spacing.xl,
+    gap: Spacing.sm,
   },
   links: {
-    marginTop: Spacing.two,
+    marginTop: Spacing.sm,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },

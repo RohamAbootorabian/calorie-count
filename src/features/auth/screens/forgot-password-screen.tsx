@@ -48,8 +48,8 @@ export function ForgotPasswordScreen() {
     return (
       <Screen scroll contentContainerStyle={styles.center}>
         <View style={styles.content}>
-          <Text type="subtitle">Check your email</Text>
-          <Text type="small" themeColor="textSecondary">
+          <Text type="headline">Check your email</Text>
+          <Text type="caption" themeColor="inkSoft">
             If an account exists for {email.trim()}, we sent a password-reset link.
             Tap it to set a new password, then come back and sign in.
           </Text>
@@ -66,8 +66,8 @@ export function ForgotPasswordScreen() {
   return (
     <Screen scroll contentContainerStyle={styles.center}>
       <View style={styles.content}>
-        <Text type="subtitle">Reset password</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="headline">Reset password</Text>
+        <Text type="caption" themeColor="inkSoft">
           Enter your email and we&apos;ll send a reset link
         </Text>
 
@@ -84,7 +84,7 @@ export function ForgotPasswordScreen() {
           />
 
           {formError ? (
-            <Text type="small" themeColor="textSecondary">
+            <Text type="caption" themeColor="inkSoft">
               {formError}
             </Text>
           ) : null}
@@ -94,7 +94,7 @@ export function ForgotPasswordScreen() {
           </Button>
 
           <View style={styles.links}>
-            <Text type="linkPrimary" onPress={() => router.push('/sign-in')}>
+            <Text type="link" onPress={() => router.push('/sign-in')}>
               Back to sign in
             </Text>
           </View>
@@ -109,14 +109,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   form: {
-    marginTop: Spacing.four,
-    gap: Spacing.two,
+    marginTop: Spacing.xl,
+    gap: Spacing.sm,
   },
   links: {
-    marginTop: Spacing.two,
+    marginTop: Spacing.sm,
     alignItems: 'center',
   },
 });

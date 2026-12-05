@@ -27,7 +27,7 @@ export function SelectGroup<T extends string>({
 }) {
   return (
     <View style={styles.group}>
-      <Text type="smallBold" themeColor="textSecondary">
+      <Text type="label" themeColor="inkSoft">
         {label}
       </Text>
       {options.map((option) => (
@@ -40,7 +40,7 @@ export function SelectGroup<T extends string>({
         </Button>
       ))}
       {error ? (
-        <Text type="small" themeColor="danger">
+        <Text type="caption" themeColor="danger">
           {error}
         </Text>
       ) : null}
@@ -50,6 +50,6 @@ export function SelectGroup<T extends string>({
 
 const styles = StyleSheet.create({
   group: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
 });

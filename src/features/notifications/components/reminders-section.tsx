@@ -97,13 +97,13 @@ export function RemindersSection() {
 
   return (
     <Card style={styles.section}>
-      <Text type="subtitle">Reminders</Text>
-      <Text type="small" themeColor="textSecondary">
+      <Text type="headline">Reminders</Text>
+      <Text type="caption" themeColor="inkSoft">
         Get a nudge to log a meal — but only when you haven&apos;t logged one yet.
       </Text>
 
       <View style={styles.group}>
-        <Text type="smallBold" themeColor="textSecondary">
+        <Text type="label" themeColor="inkSoft">
           Meal reminders
         </Text>
         <Button
@@ -121,7 +121,7 @@ export function RemindersSection() {
       </View>
 
       {permBlocked ? (
-        <Text type="small" themeColor="danger">
+        <Text type="caption" themeColor="danger">
           Notifications are turned off for Calorie Counter. Enable them in your device Settings to get
           reminders.
         </Text>
@@ -144,10 +144,10 @@ export function RemindersSection() {
 
 const styles = StyleSheet.create({
   section: {
-    gap: Spacing.three,
-    marginBottom: Spacing.four,
+    gap: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   group: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
 });

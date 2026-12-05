@@ -8,9 +8,9 @@ export default function AppTabs() {
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={colors.ground}
+      indicatorColor={colors.selected}
+      labelStyle={{ selected: { color: colors.ink } }}>
       {/* Icons (plan 0030): iOS uses SF Symbols via `sf` (crisp, system-tinted, filled on
           select where a `.fill` variant exists); `sf` overrides `src` on iOS. The `src` PNGs
           stay only as the inert non-iOS (Android) fallback — `renderingMode="template"`

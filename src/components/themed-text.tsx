@@ -27,6 +27,7 @@ export type TextRole =
   | 'heading'
   | 'body'
   | 'label'
+  | 'labelStrong'
   | 'caption'
   | 'link'
   | 'code'
@@ -38,7 +39,7 @@ export type TextRole =
   | 'default'
   /** @deprecated → `caption` */
   | 'small'
-  /** @deprecated → `label`, except where it carries safety copy */
+  /** @deprecated → `label`, or `labelStrong` where it carries safety copy */
   | 'smallBold'
   /** @deprecated → `link` */
   | 'linkPrimary';
@@ -56,6 +57,7 @@ export type ThemedTextProps = TextProps & {
 
 /** Deprecated role → canonical style key. */
 const ALIAS: Partial<Record<TextRole, keyof typeof styles>> = {
+  smallBold: 'labelStrong',
   title: 'display',
   subtitle: 'headline',
   default: 'body',
@@ -148,8 +150,13 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     fontWeight: '500',
   },
-  /** Kept at 700: this is where the 0044 safety copy lives. */
-  smallBold: {
+  /**
+   * A label that must out-weigh a normal one. This is where the plan 0044 safety copy
+   * lives — the allergen warning and the unconditional analysis disclaimer — so it is 700,
+   * not `label`'s 600. The plan's floor for safety copy is >=14px/>=600; dropping these to
+   * `label` in a mechanical sweep would have quietly spent that margin.
+   */
+  labelStrong: {
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '700',

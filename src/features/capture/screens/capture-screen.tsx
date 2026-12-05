@@ -280,8 +280,8 @@ export function CaptureScreen() {
   return (
     <Screen scroll tabBarInset>
       <View style={styles.header}>
-        <Text type="title">Capture a meal</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="display">Capture a meal</Text>
+        <Text type="caption" themeColor="inkSoft">
           Take a photo or choose one from your library, then analyze it.
         </Text>
       </View>
@@ -318,9 +318,9 @@ export function CaptureScreen() {
               the photo + any note off-device (→ Supabase Storage, then → OpenAI via the
               Edge Function). Shown while a photo is selected and not yet saved. */}
           {!analysis ? (
-            <Text type="small" themeColor="textSecondary">
+            <Text type="caption" themeColor="inkSoft">
               Your photo and any note you add are sent to OpenAI to estimate nutrition.{' '}
-              <Text type="linkPrimary" onPress={() => router.push('/privacy')}>
+              <Text type="link" onPress={() => router.push('/privacy')}>
                 Privacy
               </Text>
             </Text>
@@ -358,7 +358,7 @@ export function CaptureScreen() {
                 style={styles.noteInput}
               />
               {error ? (
-                <Text type="small" themeColor="danger">
+                <Text type="caption" themeColor="danger">
                   {error.message}
                 </Text>
               ) : null}
@@ -373,7 +373,7 @@ export function CaptureScreen() {
               {/* The single tap can run ~upload then ~analyze; name the current phase
                   so a long wait doesn't read as a hang. */}
               {busy ? (
-                <Text type="small" themeColor="textSecondary" style={styles.phase}>
+                <Text type="caption" themeColor="inkSoft" style={styles.phase}>
                   {status === 'uploading' ? 'Uploading…' : 'Analyzing…'}
                 </Text>
               ) : null}
@@ -387,7 +387,7 @@ export function CaptureScreen() {
       ) : error ? (
         // A denial (no photo picked) still needs to surface its hint.
         <Card style={styles.section}>
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             {error.message}
           </Text>
         </Card>
@@ -398,12 +398,12 @@ export function CaptureScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    marginBottom: Spacing.four,
-    gap: Spacing.two,
+    marginBottom: Spacing.xl,
+    gap: Spacing.sm,
   },
   section: {
-    gap: Spacing.three,
-    marginBottom: Spacing.four,
+    gap: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   preview: {
     width: '100%',

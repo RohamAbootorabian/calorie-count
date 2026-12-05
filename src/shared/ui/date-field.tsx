@@ -67,7 +67,7 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
   return (
     <View style={styles.container}>
       {label ? (
-        <Text type="smallBold" themeColor="textSecondary" style={styles.label}>
+        <Text type="label" themeColor="inkSoft" style={styles.label}>
           {label}
         </Text>
       ) : null}
@@ -78,10 +78,10 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
         accessibilityLabel={label}
         style={[
           styles.field,
-          { borderColor: hasError ? theme.danger : theme.border, backgroundColor: theme.background },
+          { borderColor: hasError ? theme.danger : theme.line, backgroundColor: theme.ground },
         ]}
       >
-        <Text type="default" style={{ color: theme.text }}>
+        <Text type="body" style={{ color: theme.ink }}>
           {formatLocalDate(value)}
         </Text>
       </Pressable>
@@ -98,11 +98,11 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
           {/* The centered card: its own no-op Pressable swallows taps so they don't
               bubble to the backdrop. */}
           <Pressable
-            style={[styles.card, { backgroundColor: theme.background }]}
+            style={[styles.card, { backgroundColor: theme.ground }]}
             onPress={() => {}}
           >
             {label ? (
-              <Text type="subtitle" style={[styles.cardTitle, { color: theme.text }]}>
+              <Text type="headline" style={[styles.cardTitle, { color: theme.ink }]}>
                 {label}
               </Text>
             ) : null}
@@ -114,7 +114,7 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
               maximumDate={maximumDate}
               // Tint the iOS calendar (selected day, arrows, highlights) with the app's
               // brand green instead of the platform default blue.
-              accentColor={theme.primary}
+              accentColor={theme.accent}
               // v9 API: `onValueChange` (a day was picked) + `onDismiss` (closed) replace
               // the deprecated `onChange`. We only track the draft; commit is via "Done".
               onValueChange={(_event, picked) => {
@@ -124,13 +124,13 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
             />
 
             <View style={styles.actions}>
-              <Pressable onPress={cancel} accessibilityRole="button" hitSlop={Spacing.two}>
-                <Text type="default" style={{ color: theme.textSecondary }}>
+              <Pressable onPress={cancel} accessibilityRole="button" hitSlop={Spacing.sm}>
+                <Text type="body" style={{ color: theme.inkSoft }}>
                   Cancel
                 </Text>
               </Pressable>
-              <Pressable onPress={confirm} accessibilityRole="button" hitSlop={Spacing.two}>
-                <Text type="default" style={{ color: theme.primary, fontWeight: '700' }}>
+              <Pressable onPress={confirm} accessibilityRole="button" hitSlop={Spacing.sm}>
+                <Text type="body" style={{ color: theme.accent, fontWeight: '700' }}>
                   Done
                 </Text>
               </Pressable>
@@ -141,8 +141,8 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
 
       {/* One reserved line so toggling the error never reflows siblings (mirrors Input). */}
       <Text
-        type="small"
-        themeColor={hasError ? undefined : 'textSecondary'}
+        type="caption"
+        themeColor={hasError ? undefined : 'inkSoft'}
         numberOfLines={1}
         style={[styles.helper, hasError && { color: theme.danger }]}
       >
@@ -154,33 +154,33 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
 
 const styles = StyleSheet.create({
   container: { alignSelf: 'stretch' },
-  label: { marginBottom: Spacing.one },
+  label: { marginBottom: Spacing.xs },
   field: {
     minHeight: 48,
     borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.three,
+    borderRadius: Radius.control,
+    paddingHorizontal: Spacing.lg,
     justifyContent: 'center',
   },
-  helper: { minHeight: 20, marginTop: Spacing.one },
+  helper: { minHeight: 20, marginTop: Spacing.xs },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Spacing.four,
+    padding: Spacing.xl,
   },
   card: {
     width: '100%',
     maxWidth: 380,
-    borderRadius: Radius.lg,
-    padding: Spacing.four,
+    borderRadius: Radius.card,
+    padding: Spacing.xl,
   },
-  cardTitle: { marginBottom: Spacing.two, textAlign: 'center' },
+  cardTitle: { marginBottom: Spacing.sm, textAlign: 'center' },
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    gap: Spacing.five,
-    marginTop: Spacing.two,
+    gap: Spacing.xxl,
+    marginTop: Spacing.sm,
   },
 });

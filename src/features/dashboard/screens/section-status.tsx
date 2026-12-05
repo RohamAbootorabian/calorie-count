@@ -19,7 +19,7 @@ export function SectionSpinner() {
 export function SectionError({ onRetry }: { onRetry: () => void }) {
   return (
     <View style={styles.center}>
-      <Text type="default" themeColor="textSecondary" style={styles.text}>
+      <Text type="body" themeColor="inkSoft" style={styles.text}>
         Couldn&apos;t load this section.
       </Text>
       <Button onPress={onRetry}>Retry</Button>
@@ -28,6 +28,6 @@ export function SectionError({ onRetry }: { onRetry: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  center: { alignItems: 'center', justifyContent: 'center', gap: Spacing.three, paddingVertical: Spacing.six },
+  center: { alignItems: 'center', justifyContent: 'center', gap: Spacing.lg, paddingVertical: (Spacing.xxxl + Spacing.lg) },
   text: { textAlign: 'center' },
 });

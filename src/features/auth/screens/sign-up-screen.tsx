@@ -68,8 +68,8 @@ export function SignUpScreen() {
     return (
       <Screen scroll contentContainerStyle={styles.center}>
         <View style={styles.content}>
-          <Text type="subtitle">Check your email</Text>
-          <Text type="small" themeColor="textSecondary">
+          <Text type="headline">Check your email</Text>
+          <Text type="caption" themeColor="inkSoft">
             We sent a confirmation link to {email.trim()}. Tap it to finish, then come
             back and sign in.
           </Text>
@@ -86,8 +86,8 @@ export function SignUpScreen() {
   return (
     <Screen scroll contentContainerStyle={styles.center}>
       <View style={styles.content}>
-        <Text type="subtitle">Create account</Text>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="headline">Create account</Text>
+        <Text type="caption" themeColor="inkSoft">
           Start tracking your meals
         </Text>
 
@@ -123,7 +123,7 @@ export function SignUpScreen() {
           />
 
           {formError ? (
-            <Text type="small" themeColor="textSecondary">
+            <Text type="caption" themeColor="inkSoft">
               {formError}
             </Text>
           ) : null}
@@ -132,16 +132,16 @@ export function SignUpScreen() {
             Create account
           </Button>
 
-          <Text type="small" themeColor="textSecondary" style={styles.agree}>
+          <Text type="caption" themeColor="inkSoft" style={styles.agree}>
             By creating an account you agree to our{' '}
-            <Text type="linkPrimary" onPress={() => router.push('/privacy')}>
+            <Text type="link" onPress={() => router.push('/privacy')}>
               Privacy Policy
             </Text>
             .
           </Text>
 
           <View style={styles.links}>
-            <Text type="linkPrimary" onPress={() => router.push('/sign-in')}>
+            <Text type="link" onPress={() => router.push('/sign-in')}>
               Already have an account? Sign in
             </Text>
           </View>
@@ -156,18 +156,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   form: {
-    marginTop: Spacing.four,
-    gap: Spacing.two,
+    marginTop: Spacing.xl,
+    gap: Spacing.sm,
   },
   links: {
-    marginTop: Spacing.two,
+    marginTop: Spacing.sm,
     alignItems: 'center',
   },
   agree: {
-    marginTop: Spacing.two,
+    marginTop: Spacing.sm,
     textAlign: 'center',
   },
 });

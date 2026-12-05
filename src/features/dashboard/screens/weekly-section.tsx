@@ -54,7 +54,7 @@ export function WeeklySection({
   if (loggedDays.length === 0) {
     return (
       <View style={styles.emptyBox}>
-        <Text type="default" themeColor="textSecondary" style={styles.emptyText}>
+        <Text type="body" themeColor="inkSoft" style={styles.emptyText}>
           No meals in the last 7 days — snap one from Capture.
         </Text>
       </View>
@@ -84,7 +84,7 @@ export function WeeklySection({
   return (
     <View style={styles.body}>
       <Card style={styles.chartCard}>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Calories · last 7 days
           {goalCal != null ? ` · goal ${round(goalCal)} kcal` : ''}
         </Text>
@@ -99,11 +99,11 @@ export function WeeklySection({
       />
 
       <Card style={styles.summaryCard}>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Weekly average · over {loggedDays.length} logged day
           {loggedDays.length === 1 ? '' : 's'}
         </Text>
-        <Text type="subtitle">{avg((d) => d.calories)} kcal / day</Text>
+        <Text type="headline">{avg((d) => d.calories)} kcal / day</Text>
         <View style={styles.macros}>
           <MacroAvg label="Protein" grams={avg((d) => d.protein)} />
           <MacroAvg label="Carbs" grams={avg((d) => d.carbs)} />
@@ -117,20 +117,20 @@ export function WeeklySection({
 function MacroAvg({ label, grams }: { label: string; grams: number }) {
   return (
     <View style={styles.macroRow}>
-      <Text type="small" themeColor="textSecondary">
+      <Text type="caption" themeColor="inkSoft">
         {label}
       </Text>
-      <Text type="smallBold">{grams} g avg</Text>
+      <Text type="label">{grams} g avg</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  body: { gap: Spacing.four },
-  chartCard: { gap: Spacing.three },
-  summaryCard: { gap: Spacing.two },
-  macros: { gap: Spacing.one, marginTop: Spacing.one },
+  body: { gap: Spacing.xl },
+  chartCard: { gap: Spacing.lg },
+  summaryCard: { gap: Spacing.sm },
+  macros: { gap: Spacing.xs, marginTop: Spacing.xs },
   macroRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  emptyBox: { alignItems: 'center', paddingVertical: Spacing.six },
+  emptyBox: { alignItems: 'center', paddingVertical: (Spacing.xxxl + Spacing.lg) },
   emptyText: { textAlign: 'center' },
 });

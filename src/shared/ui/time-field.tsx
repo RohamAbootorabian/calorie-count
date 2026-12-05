@@ -58,7 +58,7 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
   return (
     <View style={styles.container}>
       {label ? (
-        <Text type="smallBold" themeColor="textSecondary" style={styles.label}>
+        <Text type="label" themeColor="inkSoft" style={styles.label}>
           {label}
         </Text>
       ) : null}
@@ -69,10 +69,10 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
         accessibilityLabel={label}
         style={[
           styles.field,
-          { borderColor: hasError ? theme.danger : theme.border, backgroundColor: theme.background },
+          { borderColor: hasError ? theme.danger : theme.line, backgroundColor: theme.ground },
         ]}
       >
-        <Text type="default" style={{ color: theme.text }}>
+        <Text type="body" style={{ color: theme.ink }}>
           {formatHm(hour, minute)}
         </Text>
       </Pressable>
@@ -85,9 +85,9 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
         accessibilityViewIsModal
       >
         <Pressable style={styles.backdrop} onPress={cancel} accessibilityRole="button">
-          <Pressable style={[styles.card, { backgroundColor: theme.background }]} onPress={() => {}}>
+          <Pressable style={[styles.card, { backgroundColor: theme.ground }]} onPress={() => {}}>
             {label ? (
-              <Text type="subtitle" style={[styles.cardTitle, { color: theme.text }]}>
+              <Text type="headline" style={[styles.cardTitle, { color: theme.ink }]}>
                 {label}
               </Text>
             ) : null}
@@ -96,7 +96,7 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
               value={draft ?? dateAt(hour, minute)}
               mode="time"
               display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-              accentColor={theme.primary}
+              accentColor={theme.accent}
               onValueChange={(_event, picked) => {
                 if (picked) setDraft(picked);
               }}
@@ -104,13 +104,13 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
             />
 
             <View style={styles.actions}>
-              <Pressable onPress={cancel} accessibilityRole="button" hitSlop={Spacing.two}>
-                <Text type="default" style={{ color: theme.textSecondary }}>
+              <Pressable onPress={cancel} accessibilityRole="button" hitSlop={Spacing.sm}>
+                <Text type="body" style={{ color: theme.inkSoft }}>
                   Cancel
                 </Text>
               </Pressable>
-              <Pressable onPress={confirm} accessibilityRole="button" hitSlop={Spacing.two}>
-                <Text type="default" style={{ color: theme.primary, fontWeight: '700' }}>
+              <Pressable onPress={confirm} accessibilityRole="button" hitSlop={Spacing.sm}>
+                <Text type="body" style={{ color: theme.accent, fontWeight: '700' }}>
                   Done
                 </Text>
               </Pressable>
@@ -121,7 +121,7 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
 
       {error ? (
         <Text
-          type="small"
+          type="caption"
           numberOfLines={1}
           style={[styles.helper, { color: theme.danger }]}
         >
@@ -134,33 +134,33 @@ export function TimeField({ label, hour, minute, onChange, error }: TimeFieldPro
 
 const styles = StyleSheet.create({
   container: { alignSelf: 'stretch' },
-  label: { marginBottom: Spacing.one },
+  label: { marginBottom: Spacing.xs },
   field: {
     minHeight: 48,
     borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.three,
+    borderRadius: Radius.control,
+    paddingHorizontal: Spacing.lg,
     justifyContent: 'center',
   },
-  helper: { minHeight: 20, marginTop: Spacing.one },
+  helper: { minHeight: 20, marginTop: Spacing.xs },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Spacing.four,
+    padding: Spacing.xl,
   },
   card: {
     width: '100%',
     maxWidth: 380,
-    borderRadius: Radius.lg,
-    padding: Spacing.four,
+    borderRadius: Radius.card,
+    padding: Spacing.xl,
   },
-  cardTitle: { marginBottom: Spacing.two, textAlign: 'center' },
+  cardTitle: { marginBottom: Spacing.sm, textAlign: 'center' },
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    gap: Spacing.five,
-    marginTop: Spacing.two,
+    gap: Spacing.xxl,
+    marginTop: Spacing.sm,
   },
 });

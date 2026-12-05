@@ -552,12 +552,12 @@ export function SettingsScreen() {
   return (
     <Screen scroll tabBarInset>
       <View style={styles.header}>
-        <Text type="title">Settings</Text>
+        <Text type="display">Settings</Text>
       </View>
 
       {/* 1. Profile -------------------------------------------------------- */}
       <Card style={styles.section}>
-        <Text type="subtitle">Profile</Text>
+        <Text type="headline">Profile</Text>
         <Input
           label="Display name"
           value={displayName}
@@ -570,7 +570,7 @@ export function SettingsScreen() {
         />
 
         <View style={styles.group}>
-          <Text type="smallBold" themeColor="textSecondary">
+          <Text type="label" themeColor="inkSoft">
             Units
           </Text>
           {UNIT_OPTIONS.map((option) => (
@@ -585,10 +585,10 @@ export function SettingsScreen() {
         </View>
 
         <View style={styles.group}>
-          <Text type="smallBold" themeColor="textSecondary">
+          <Text type="label" themeColor="inkSoft">
             Timezone
           </Text>
-          <Text type="default">{timezoneDisplay(timezone)}</Text>
+          <Text type="body">{timezoneDisplay(timezone)}</Text>
           <Button variant="secondary" onPress={useDeviceTimezone} fullWidth>
             Use device timezone
           </Button>
@@ -622,11 +622,11 @@ export function SettingsScreen() {
         />
 
         {profileError ? (
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             {profileError}
           </Text>
         ) : profileSaved ? (
-          <Text type="small" themeColor="textSecondary">
+          <Text type="caption" themeColor="inkSoft">
             Profile saved.
           </Text>
         ) : null}
@@ -638,18 +638,18 @@ export function SettingsScreen() {
 
       {/* 2. Daily goals ---------------------------------------------------- */}
       <Card style={styles.section}>
-        <Text type="subtitle">Daily goals</Text>
+        <Text type="headline">Daily goals</Text>
 
         {goals.loading ? (
-          <Text type="small" themeColor="textSecondary">
+          <Text type="caption" themeColor="inkSoft">
             Loading your goals…
           </Text>
         ) : goals.error ? (
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             We couldn&apos;t load your goals. Pull to refresh or try again later.
           </Text>
         ) : !goals.row ? (
-          <Text type="small" themeColor="textSecondary">
+          <Text type="caption" themeColor="inkSoft">
             We couldn&apos;t find your goals. Please finish onboarding or contact support.
           </Text>
         ) : (
@@ -701,7 +701,7 @@ export function SettingsScreen() {
                   textAlign="center"
                 />
                 {belowFloor ? (
-                  <Text type="small" themeColor="textSecondary">
+                  <Text type="caption" themeColor="inkSoft">
                     That&apos;s below the usual safe minimum of {MIN_CALORIES} kcal/day — you can
                     still save it if that&apos;s intended.
                   </Text>
@@ -763,11 +763,11 @@ export function SettingsScreen() {
             )}
 
             {goalsError ? (
-              <Text type="small" themeColor="danger">
+              <Text type="caption" themeColor="danger">
                 {goalsError}
               </Text>
             ) : goalsSaved ? (
-              <Text type="small" themeColor="textSecondary">
+              <Text type="caption" themeColor="inkSoft">
                 Goals saved.
               </Text>
             ) : null}
@@ -789,10 +789,10 @@ export function SettingsScreen() {
 
       {/* 4. Legal ---------------------------------------------------------- */}
       <Card style={styles.section}>
-        <Text type="smallBold" themeColor="textSecondary">
+        <Text type="label" themeColor="inkSoft">
           Legal
         </Text>
-        <Text type="linkPrimary" onPress={() => router.push('/privacy')}>
+        <Text type="link" onPress={() => router.push('/privacy')}>
           Privacy Policy
         </Text>
       </Card>
@@ -819,14 +819,14 @@ function saveErrorMessage(error: { code?: string }): string {
 function GoalsReview({ computed }: { computed: ComputedGoals | undefined }) {
   if (!computed) {
     return (
-      <Text type="small" themeColor="danger">
+      <Text type="caption" themeColor="danger">
         We couldn&apos;t compute your targets. Check the values above.
       </Text>
     );
   }
   return (
     <Card>
-      <Text type="smallBold" themeColor="textSecondary">
+      <Text type="label" themeColor="inkSoft">
         Your daily targets
       </Text>
       <View style={styles.reviewRows}>
@@ -836,7 +836,7 @@ function GoalsReview({ computed }: { computed: ComputedGoals | undefined }) {
         <ReviewRow label="Fat" value={`${computed.fat} g`} />
       </View>
       {computed.clampedToMinimum ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           We raised your calories to a safe minimum of {computed.calories} kcal/day.
         </Text>
       ) : null}
@@ -847,8 +847,8 @@ function GoalsReview({ computed }: { computed: ComputedGoals | undefined }) {
 function ReviewRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.reviewRow}>
-      <Text type="default">{label}</Text>
-      <Text type="default">{value}</Text>
+      <Text type="body">{label}</Text>
+      <Text type="body">{value}</Text>
     </View>
   );
 }
@@ -866,18 +866,18 @@ const TARGET_MODE_OPTIONS: { value: 'computed' | 'custom'; label: string }[] = [
 
 const styles = StyleSheet.create({
   header: {
-    marginBottom: Spacing.four,
+    marginBottom: Spacing.xl,
   },
   section: {
-    gap: Spacing.three,
-    marginBottom: Spacing.four,
+    gap: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   group: {
-    gap: Spacing.two,
+    gap: Spacing.sm,
   },
   reviewRows: {
-    marginTop: Spacing.two,
-    gap: Spacing.two,
+    marginTop: Spacing.sm,
+    gap: Spacing.sm,
   },
   reviewRow: {
     flexDirection: 'row',

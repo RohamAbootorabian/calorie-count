@@ -159,12 +159,12 @@ export function OnboardingWizard() {
   return (
     <Screen scroll>
       <View style={styles.header}>
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           Step {stepIndex + 1} of {STEPS.length}
         </Text>
-        <Text type="subtitle">{STEP_TITLE[step]}</Text>
+        <Text type="headline">{STEP_TITLE[step]}</Text>
         {STEP_SUBTITLE[step] ? (
-          <Text type="small" themeColor="textSecondary">
+          <Text type="caption" themeColor="inkSoft">
             {STEP_SUBTITLE[step]}
           </Text>
         ) : null}
@@ -270,7 +270,7 @@ export function OnboardingWizard() {
         ) : null}
 
         {saveError ? (
-          <Text type="small" themeColor="danger">
+          <Text type="caption" themeColor="danger">
             {saveError}
           </Text>
         ) : null}
@@ -304,14 +304,14 @@ export function OnboardingWizard() {
 function ReviewCard({ computed }: { computed: ComputedGoals | undefined }) {
   if (!computed) {
     return (
-      <Text type="small" themeColor="danger">
+      <Text type="caption" themeColor="danger">
         We couldn&apos;t compute your targets. Go back and check your inputs.
       </Text>
     );
   }
   return (
     <Card>
-      <Text type="smallBold" themeColor="textSecondary">
+      <Text type="label" themeColor="inkSoft">
         Your daily targets
       </Text>
       <View style={styles.reviewRows}>
@@ -321,7 +321,7 @@ function ReviewCard({ computed }: { computed: ComputedGoals | undefined }) {
         <ReviewRow label="Fat" value={`${computed.fat} g`} />
       </View>
       {computed.clampedToMinimum ? (
-        <Text type="small" themeColor="textSecondary">
+        <Text type="caption" themeColor="inkSoft">
           We raised your calories to a safe minimum of {computed.calories} kcal/day.
         </Text>
       ) : null}
@@ -332,8 +332,8 @@ function ReviewCard({ computed }: { computed: ComputedGoals | undefined }) {
 function ReviewRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.reviewRow}>
-      <Text type="default">{label}</Text>
-      <Text type="default">{value}</Text>
+      <Text type="body">{label}</Text>
+      <Text type="body">{value}</Text>
     </View>
   );
 }
@@ -358,16 +358,16 @@ const STEP_SUBTITLE: Record<Step, string> = {
 
 const styles = StyleSheet.create({
   header: {
-    gap: Spacing.one,
-    marginBottom: Spacing.four,
+    gap: Spacing.xs,
+    marginBottom: Spacing.xl,
   },
   body: {
     flex: 1,
-    gap: Spacing.three,
+    gap: Spacing.lg,
   },
   reviewRows: {
-    marginTop: Spacing.two,
-    gap: Spacing.two,
+    marginTop: Spacing.sm,
+    gap: Spacing.sm,
   },
   reviewRow: {
     flexDirection: 'row',
@@ -375,8 +375,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    gap: Spacing.two,
-    marginTop: Spacing.four,
+    gap: Spacing.sm,
+    marginTop: Spacing.xl,
   },
   footerButton: {
     flex: 1,

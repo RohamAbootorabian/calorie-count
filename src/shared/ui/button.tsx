@@ -53,7 +53,7 @@ export function Button({
         : variant === 'danger'
           ? theme.dangerStrong
           : variant === 'secondary'
-            ? theme.background
+            ? theme.ground
             : 'transparent';
   const borderColor =
     variant === 'ghost'
