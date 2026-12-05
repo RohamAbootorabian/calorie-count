@@ -24,7 +24,7 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Radius, Spacing } from '@/constants/theme';
 import { useUser } from '@/lib/auth';
@@ -102,6 +102,7 @@ type CaptureError = { message: string; canRetry: boolean; phase: 'upload' | 'ana
 
 export function CaptureScreen() {
   const router = useRouter();
+  const { height: windowHeight } = useWindowDimensions();
   const { user } = useUser();
   const [photo, setPhoto] = useState<PickedPhoto | null>(null);
   const [uploadedPath, setUploadedPath] = useState<string | null>(null);
@@ -298,10 +299,17 @@ export function CaptureScreen() {
       {/* Preview + single "Analyze meal" (upload+analyze in one tap, plan 0029) - */}
       {photo ? (
         <Card style={styles.section}>
-          <Text type="subtitle">Preview</Text>
+          <Text type="heading">Preview</Text>
+          {/* HEIGHT IS CAPPED, not full-bleed (plan 0045 review, blocker B8). A 1:1 photo
+              at phone width, plus the screen's padding and the "Review & save" heading,
+              pushes the red allergen warning and the unconditional 0044 caption BELOW the
+              first viewport on an iPhone SE -- a safety warning reachable only by
+              scrolling past an appetising photo of the food it warns about. The cap keeps
+              the alert above the fold; `aspectRatio` still guarantees a load-independent
+              height, so nothing jumps when the image decodes. */}
           <Image
             source={{ uri: photo.uri }}
-            style={styles.preview}
+            style={[styles.preview, { maxHeight: Math.round(windowHeight * 0.3) }]}
             contentFit="cover"
             transition={150}
           />
@@ -400,7 +408,7 @@ const styles = StyleSheet.create({
   preview: {
     width: '100%',
     aspectRatio: 1,
-    borderRadius: Radius.md,
+    borderRadius: Radius.photo,
   },
   noteInput: {
     minHeight: 88,

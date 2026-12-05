@@ -48,7 +48,7 @@ import { HISTORY_LIMIT, useMealHistory, type MealCard } from '../lib/use-meal-hi
 import { PhotoLightbox } from './photo-lightbox';
 
 /** Fixed thumbnail footprint — always reserved so the row height never jumps. */
-const THUMB_SIZE = 56;
+const THUMB_SIZE = 96;
 
 /** Date-filter presets shown as a wrapping chip row. */
 const PRESETS: { value: DatePreset; label: string }[] = [
@@ -191,7 +191,7 @@ export default function HistoryScreen() {
   if (error && meals.length === 0 && !filterActive) {
     return (
       <Centered>
-        <Text type="default" themeColor="textSecondary" style={styles.centerText}>
+        <Text type="body" themeColor="inkSoft" style={styles.centerText}>
           Couldn&apos;t load your meals.
         </Text>
         <Button onPress={refetch}>Retry</Button>
@@ -227,14 +227,14 @@ export default function HistoryScreen() {
         refetch={refetch}
         footer={
           atLimit ? (
-            <Text type="small" themeColor="textSecondary" style={styles.notice}>
+            <Text type="caption" themeColor="inkSoft" style={styles.notice}>
               Showing your {HISTORY_LIMIT} most recent {filterActive ? 'matching ' : ''}meals.
             </Text>
           ) : null
         }
         empty={
           <View style={styles.empty}>
-            <Text type="default" themeColor="textSecondary" style={styles.centerText}>
+            <Text type="body" themeColor="inkSoft" style={styles.centerText}>
               {filterActive
                 ? 'No meals match your search or filters.'
                 : 'No meals logged yet — snap one from Capture.'}
@@ -277,7 +277,7 @@ export default function HistoryScreen() {
 function Centered({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
   return (
-    <View style={[styles.flex, styles.centered, { backgroundColor: theme.background }]}>
+    <View style={[styles.flex, styles.centered, { backgroundColor: theme.ground }]}>
       {children}
     </View>
   );
@@ -319,13 +319,13 @@ function FilterHeader({
 }) {
   const today = new Date();
   return (
-    <View style={[styles.filterWrap, { paddingTop: insetTop + Spacing.three }]}>
+    <View style={[styles.filterWrap, { paddingTop: insetTop + Spacing.lg }]}>
       <View style={styles.header}>
-        <Text type="subtitle">History</Text>
+        <Text type="headline">History</Text>
         <View style={styles.headerRight}>
           {refetching ? <ActivityIndicator size="small" /> : null}
-          <Pressable onPress={onRefresh} accessibilityRole="button" hitSlop={Spacing.two}>
-            <Text type="link" themeColor="textSecondary">
+          <Pressable onPress={onRefresh} accessibilityRole="button" hitSlop={Spacing.sm}>
+            <Text type="link" themeColor="inkSoft">
               Refresh
             </Text>
           </Pressable>
@@ -367,12 +367,12 @@ function FilterHeader({
       ) : null}
 
       {error ? (
-        <Text type="small" themeColor="danger" style={styles.notice}>
+        <Text type="caption" themeColor="danger" style={styles.notice}>
           Couldn&apos;t load your meals — try again.
         </Text>
       ) : null}
       {deleteFailed ? (
-        <Text type="small" themeColor="danger" style={styles.notice}>
+        <Text type="caption" themeColor="danger" style={styles.notice}>
           Couldn&apos;t delete — try again.
         </Text>
       ) : null}
@@ -399,7 +399,7 @@ function FlatListContainer({
 }: FlatListContainerProps) {
   const theme = useTheme();
   return (
-    <View style={[styles.flex, { backgroundColor: theme.background }]}>
+    <View style={[styles.flex, { backgroundColor: theme.ground }]}>
       {/* Pinned filter UI — outside the FlatList so it never scrolls away/unmounts. */}
       <View style={styles.pinnedContainer}>{pinned}</View>
       <FlatList
@@ -408,11 +408,11 @@ function FlatListContainer({
         renderItem={({ item }) => renderItem(item)}
         ListFooterComponent={footer}
         ListEmptyComponent={empty}
-        ItemSeparatorComponent={() => <View style={{ height: Spacing.three }} />}
+        ItemSeparatorComponent={() => <View style={{ height: Spacing.lg }} />}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
           styles.listContent,
-          { paddingTop: Spacing.three, paddingBottom: BottomTabInset + Spacing.four },
+          { paddingTop: Spacing.lg, paddingBottom: BottomTabInset + Spacing.xl },
         ]}
         refreshControl={
           Platform.OS === 'web' ? undefined : (
@@ -453,49 +453,66 @@ const MealRow = memo(function MealRow({
   );
   return (
     <Card>
+      {/* STRUCTURE, not just sizing (plan 0045 review). The photo grew from 56 to 96, and
+          at 375pt a photo + name + an Edit/Delete band in ONE horizontal row leaves about
+          four characters for the dish name -- and at AX5 the actions alone exceed the row
+          width. So the actions moved to their own row beneath. */}
       <View style={styles.rowTop}>
         {onPressPhoto ? (
-          <Pressable onPress={onPressPhoto} accessibilityRole="button" accessibilityLabel="View photo">
+          <Pressable
+            onPress={onPressPhoto}
+            accessibilityRole="button"
+            accessibilityLabel={`View photo of ${meal.dish_name}`}>
             {thumbnail}
           </Pressable>
         ) : (
           thumbnail
         )}
         <View style={styles.rowInfo}>
-          <Text type="smallBold" numberOfLines={1}>
+          <Text type="heading" numberOfLines={2}>
             {meal.dish_name}
           </Text>
-          <Text type="small" themeColor="textSecondary">
+          <Text type="caption" themeColor="inkSoft">
             {formatEatenAt(meal.eaten_at)}
           </Text>
+          <Text type="label" numeric>
+            {round(meal.total_calories)} kcal
+          </Text>
+          <View style={styles.macros}>
+            <Text type="caption" themeColor="inkSoft" numeric>
+              P {round(meal.total_protein)}g
+            </Text>
+            <Text type="caption" themeColor="inkSoft" numeric>
+              C {round(meal.total_carbs)}g
+            </Text>
+            <Text type="caption" themeColor="inkSoft" numeric>
+              F {round(meal.total_fat)}g
+            </Text>
+            {meal.quality_score != null && (
+              <Text type="caption" themeColor="inkSoft" numeric>
+                Quality {meal.quality_score}/100
+              </Text>
+            )}
+          </View>
         </View>
+      </View>
+
+      <View style={styles.rowActions}>
         {deleting ? (
           <ActivityIndicator />
         ) : (
-          <View style={styles.rowActions}>
-            <Pressable onPress={onEdit} accessibilityRole="button" hitSlop={Spacing.two}>
-              <Text type="smallBold" themeColor="primary">
+          <>
+            <Pressable onPress={onEdit} accessibilityRole="button" hitSlop={Spacing.sm}>
+              <Text type="label" themeColor="accent">
                 Edit
               </Text>
             </Pressable>
-            <Pressable onPress={onDelete} accessibilityRole="button" hitSlop={Spacing.two}>
-              <Text type="smallBold" themeColor="danger">
+            <Pressable onPress={onDelete} accessibilityRole="button" hitSlop={Spacing.sm}>
+              <Text type="label" themeColor="danger">
                 Delete
               </Text>
             </Pressable>
-          </View>
-        )}
-      </View>
-
-      <View style={styles.macros}>
-        <Text type="small">{round(meal.total_calories)} kcal</Text>
-        <Text type="small" themeColor="textSecondary">
-          P {round(meal.total_protein)}g · C {round(meal.total_carbs)}g · F {round(meal.total_fat)}g
-        </Text>
-        {meal.quality_score != null && (
-          <Text type="small" themeColor="textSecondary">
-            Quality {meal.quality_score}/100
-          </Text>
+          </>
         )}
       </View>
     </Card>
@@ -525,7 +542,7 @@ function Thumbnail({
         style={[
           styles.thumb,
           styles.thumbPlaceholder,
-          { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+          { backgroundColor: theme.sunken, borderColor: theme.mediaEdge },
         ]}
       />
     );
@@ -533,7 +550,8 @@ function Thumbnail({
   return (
     <Image
       source={{ uri, cacheKey: cacheKey ?? undefined }}
-      style={styles.thumb}
+      recyclingKey={cacheKey ?? undefined}
+      style={[styles.thumb, { borderColor: theme.mediaEdge }]}
       contentFit="cover"
       transition={120}
       onError={() => {
@@ -549,19 +567,19 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingHorizontal: Spacing.four,
+    gap: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
   },
   centerText: { textAlign: 'center' },
   pinnedContainer: {
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Spacing.xl,
   },
-  filterWrap: { gap: Spacing.two },
+  filterWrap: { gap: Spacing.sm },
   listContent: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Spacing.xl,
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
@@ -572,33 +590,43 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: Spacing.lg },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   chip: { minWidth: 72 },
-  rangeRow: { gap: Spacing.two },
-  notice: { marginTop: Spacing.one },
+  rangeRow: { gap: Spacing.sm },
+  notice: { marginTop: Spacing.xs },
   empty: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: Spacing.six,
+    paddingVertical: (Spacing.xxxl + Spacing.lg),
   },
   rowTop: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: Spacing.three,
+    gap: Spacing.lg,
   },
   thumb: {
     width: THUMB_SIZE,
-    height: THUMB_SIZE,
-    borderRadius: Radius.md,
+    height: THUMB_SIZE, // fixed square — load-independent, so the row never jumps.
+    borderRadius: Radius.photo,
     overflow: 'hidden',
+    // The edge applies to the LOADED photo too, not just the placeholder: a dim
+    // restaurant shot on `ground` otherwise loses its own bounds (plan 0045).
+    borderWidth: StyleSheet.hairlineWidth,
   },
   thumbPlaceholder: {
     borderWidth: StyleSheet.hairlineWidth,
   },
-  rowActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
-  rowInfo: { flex: 1, gap: Spacing.half },
-  macros: { marginTop: Spacing.two, gap: Spacing.half },
+  /** Own row beneath the content, so the dish name keeps the full width. */
+  rowActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: Spacing.xl,
+    marginTop: Spacing.md,
+    minHeight: 24,
+  },
+  rowInfo: { flex: 1, gap: Spacing.xs },
+  macros: { flexDirection: 'row', flexWrap: 'wrap', marginTop: Spacing.xs, gap: Spacing.md },
 });
